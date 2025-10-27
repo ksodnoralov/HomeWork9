@@ -12,7 +12,7 @@ public class Main {
         int sum1 = 0;
         int maxSum1 =0;
         int minSum1 = 10000000;
-        int meanSum1 = 0;
+        float meanSum1 = 0;
         for (int payment : inputArray1) {
             sum1 = sum1 + payment;
             meanSum1 = sum1 / inputArray1.length;
@@ -26,7 +26,7 @@ public class Main {
         outputArray1[0] = sum1;
         outputArray1[1] = maxSum1;
         outputArray1[2] = minSum1;
-        outputArray1[3] = meanSum1;
+        outputArray1[3] = (int) meanSum1;
 
         System.out.println("Входной массив:");
         for (int payment : inputArray1) {
@@ -46,8 +46,11 @@ public class Main {
         int [] inputArray2 = {90_000, 100_000, 80_000, 120_000, 110_000};
         int [] outputArray2 = new int [5];
         double percent = 0.13;
-        for (int i = 0; i < inputArray2.length; i++) {
-            outputArray2[i] = (int) (inputArray2[i] * percent);
+
+        int index = 0;
+        for (int salary : inputArray2) {
+            outputArray2[index] = (int) (salary * percent);
+            index++;
         }
         System.out.println("Входной массив:");
         for (int payment : inputArray2) {
@@ -65,27 +68,27 @@ public class Main {
         //Задание 3//
         System.out.println(" ");
         System.out.println("Задание 3!");
-        int [] inputArray3 = {5_500, 4_000, 3_000, 8_000, 12_000};
-        boolean [] outputArray3 = new boolean [5];
-        boolean bigPayment = true;
-        int maxPaymant = 5_000;
-        for (int i = 0; i < inputArray3.length; i++) {
-            if ( inputArray3[i] >= maxPaymant) {
-                outputArray3[i] = true;
-            } else {
-                outputArray3[i] = false;
-            }
+        int[] inputArray3 = {5_500, 4_000, 3_000, 8_000, 12_000};
+        boolean[] outputArray3 = new boolean[5];
+        int maxPayment = 5_000;
+
+        int io = 0;
+        for (int bonus : inputArray3) {
+            outputArray3[io] = bonus >= maxPayment;
+            io++;
         }
+
         System.out.println("Входной массив:");
         for (int payment : inputArray3) {
-            System.out.print(payment + "; ");
-            System.out.println(" ");
+            System.out.println(payment + "; ");
         }
+
+
         System.out.println("Выходной массив:");
-        for (boolean i : outputArray3) {
-            System.out.print(i + "; ");
-            System.out.println(" ");
+        for (boolean ioi : outputArray3) {
+            System.out.println(ioi + "; ");
         }
+
 
         //Задание 4//
         System.out.println(" ");
